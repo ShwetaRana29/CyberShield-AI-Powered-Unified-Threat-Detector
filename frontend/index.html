@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield • Multi-Vector Threat Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1>CyberShield</h1>
+          <p>Multi-Vector Threat Intelligence &amp; Scam Detection Engine</p>
+        </div>
+      </div>
+      <div class="status-badge" id="apiStatusBadge">
+        <div class="status-dot offline" id="statusDot"></div>
+        <span id="statusText">Checking Backend...</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="url-tab">
+        <span>🌐</span> URL Scanner
+      </button>
+      <button class="tab-btn" data-tab="email-tab">
+        <span>📧</span> Email Phishing
+      </button>
+      <button class="tab-btn" data-tab="news-tab">
+        <span>📰</span> Fake News &amp; Clickbait
+      </button>
+      <button class="tab-btn" data-tab="internship-tab">
+        <span>💼</span> Internship &amp; Job Verifier
+      </button>
+      <button class="tab-btn" data-tab="history-tab">
+        <span>📜</span> Scan History
+      </button>
+    </nav>
+
+    <!-- Main Grid Layout -->
+    <div class="main-layout">
+      <!-- Left Column: Forms -->
+      <main>
+        <!-- URL Scanner Tab -->
+        <section class="card tab-content" id="url-tab">
+          <div class="card-header">
+            <h2 class="card-title"><span>🌐</span> Malicious &amp; Phishing URL Scanner</h2>
+            <p class="card-subtitle">Detects brand spoofing, unencrypted channels, IP hosts, punycode homographs, and high-risk TLDs.</p>
+          </div>
+          <div class="form-group">
+            <label for="urlInput">Target URL to inspect</label>
+            <input type="url" id="urlInput" placeholder="https://secure-login-update-paypal.xyz/auth" />
+          </div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="scanUrl()">Run URL Scan</button>
+            <button class="btn-demo" onclick="loadUrlDemo('scam')">Load Phishing Demo</button>
+            <button class="btn-safe-demo" onclick="loadUrlDemo('safe')">Load Safe Demo</button>
+          </div>
+        </section>
+
+        <!-- Email Scanner Tab -->
+        <section class="card tab-content" id="email-tab" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title"><span>📧</span> Phishing &amp; Fraudulent Email Scanner</h2>
+            <p class="card-subtitle">Identifies urgency coercion, credential harvesting, free webmail corporate impersonation, and dangerous attachments.</p>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="senderInput">Sender Email Address</label>
+              <input type="email" id="senderInput" placeholder="support@paypal-security-alert.tk" />
+            </div>
+            <div class="form-group">
+              <label for="subjectInput">Subject Line (Optional)</label>
+              <input type="text" id="subjectInput" placeholder="URGENT: Your account has been suspended" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="emailInput">Email Body Content</label>
+            <textarea id="emailInput" placeholder="Paste the full email text or message here..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="scanEmail()">Run Email Scan</button>
+            <button class="btn-demo" onclick="loadEmailDemo('scam')">Load Phishing Demo</button>
+            <button class="btn-safe-demo" onclick="loadEmailDemo('safe')">Load Safe Demo</button>
+          </div>
+        </section>
+
+        <!-- News Scanner Tab -->
+        <section class="card tab-content" id="news-tab" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title"><span>📰</span> Fake News &amp; Misinformation Detector</h2>
+            <p class="card-subtitle">Exposes clickbait sensationalism, viral coercion ('share before deleted'), emotional capitalization, and conspiracy hooks.</p>
+          </div>
+          <div class="form-group">
+            <label for="newsSourceInput">Source Publication URL (Optional)</label>
+            <input type="url" id="newsSourceInput" placeholder="https://real-secret-health-truth.xyz/article?id=837" />
+          </div>
+          <div class="form-group">
+            <label for="newsInput">Headline or Article Excerpt</label>
+            <textarea id="newsInput" placeholder="Paste headline or article content to inspect for disinformation patterns..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="scanNews()">Run News Scan</button>
+            <button class="btn-demo" onclick="loadNewsDemo('scam')">Load Clickbait Demo</button>
+            <button class="btn-safe-demo" onclick="loadNewsDemo('safe')">Load Credible Demo</button>
+          </div>
+        </section>
+
+        <!-- Internship / Job Verifier Tab -->
+        <section class="card tab-content" id="internship-tab" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title"><span>💼</span> Internship &amp; Job Scam Verifier</h2>
+            <p class="card-subtitle">Cross-references the Ministry of Corporate Affairs (MCA) registry, checks domain consistency, and detects advance-fee fraud.</p>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="companyName">Company / Organization Name *</label>
+              <input type="text" id="companyName" placeholder="Infosys Limited / Google India" />
+            </div>
+            <div class="form-group">
+              <label for="jobTitle">Job / Internship Title</label>
+              <input type="text" id="jobTitle" placeholder="Data Analyst Intern" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="companyWebsite">Official Company Website</label>
+              <input type="url" id="companyWebsite" placeholder="https://company.com" />
+            </div>
+            <div class="form-group">
+              <label for="recruiterEmail">Recruiter Email Address</label>
+              <input type="email" id="recruiterEmail" placeholder="campus.recruitment@company.com" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="stipend">Advertised Stipend / Salary</label>
+              <input type="text" id="stipend" placeholder="₹25,000 / month" />
+            </div>
+            <div class="form-group">
+              <label for="location">Location / Work Mode</label>
+              <input type="text" id="location" placeholder="Bengaluru / Remote" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="sourceUrl">Job Posting Source Link</label>
+            <input type="url" id="sourceUrl" placeholder="https://linkedin.com/jobs/..." />
+          </div>
+          <div class="form-group">
+            <label for="jobDescription">Role Description &amp; Offer Terms</label>
+            <textarea id="jobDescription" placeholder="Paste the offer details, interview conditions, or recruiter message..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="asksForPayment" />
+              <span>⚠️ This offer demands an upfront registration fee, security deposit, laptop charge, or training fee.</span>
+            </label>
+          </div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="scanInternship()">Verify Internship Offer</button>
+            <button class="btn-demo" onclick="loadInternshipDemo('scam')">Load Scam Offer Demo</button>
+            <button class="btn-safe-demo" onclick="loadInternshipDemo('safe')">Load Genuine MCA Demo</button>
+          </div>
+        </section>
+
+        <!-- Scan History Tab -->
+        <section class="card tab-content" id="history-tab" style="display: none;">
+          <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h2 class="card-title"><span>📜</span> Session Threat Scan History</h2>
+              <p class="card-subtitle">Review audits conducted during this session.</p>
+            </div>
+            <button class="btn-secondary" style="padding:6px 14px; font-size:0.8rem;" onclick="clearHistory()">Clear History</button>
+          </div>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Vector</th>
+                <th>Risk Score</th>
+                <th>Verdict</th>
+                <th>Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="5" class="text-muted" style="text-align:center; padding:24px;">No scans recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <!-- Right Column: Results Inspector Panel -->
+      <aside class="panel-sticky">
+        <div class="result-card" id="resultPanel">
+          <div class="score-display">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 90 90">
+                <circle class="gauge-bg" cx="45" cy="45" r="38"></circle>
+                <circle class="gauge-bar" id="gaugeBar" cx="45" cy="45" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+              </svg>
+              <div class="gauge-text" id="gaugeText">0</div>
+            </div>
+            <div class="verdict-info">
+              <div class="badge-pill safe" id="badgePill">AWAITING SCAN</div>
+              <h3 class="verdict-title" id="verdictTitle">Ready to Inspect</h3>
+              <div class="confidence-bar-wrap">
+                <div class="confidence-bar" id="confidenceBar"></div>
+              </div>
+              <span id="confidenceText" style="font-size:0.75rem; color:var(--text-muted); margin-top:3px; display:inline-block;">Confidence: 0%</span>
+            </div>
+          </div>
+
+          <div class="section-label">Identified Threat Signals</div>
+          <ul class="reasons-list" id="reasonsList">
+            <li>Run any security scanner on the left or load a demo preset to see real-time explainable intelligence.</li>
+          </ul>
+
+          <div class="section-label">Extracted Technical Artifacts</div>
+          <div class="evidence-grid" id="evidenceGrid">
+            <div class="evidence-tag">engine: ready</div>
+            <div class="evidence-tag">mca: active</div>
+          </div>
+
+          <div class="recommendations-box" id="recommendationsBox" style="display: none;">
+            <div class="section-label" style="margin-top:0; color:#38bdf8;">Recommended Actions</div>
+            <ul id="recommendationsList"></ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
