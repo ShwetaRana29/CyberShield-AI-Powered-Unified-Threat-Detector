@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from app.schemas.common import URLScanRequest, AnalysisResponse
 from app.services.url_analyzer import analyze_url_details
+from app.services.history_service import record_scan
 
 router = APIRouter()
 
@@ -17,4 +18,6 @@ def scan_url(payload: URLScanRequest) -> AnalysisResponse:
     - Domain entropy (DGA detection)
     """
     result = analyze_url_details(payload.url)
-    return AnalysisResponse(**result)
+    response = AnalysisResponse(**result)
+    record_scan("url", response.model_dump(), preview=payload.url[:110])
+    return response

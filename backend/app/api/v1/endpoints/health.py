@@ -11,6 +11,6 @@ def health_check() -> HealthResponse:
     return HealthResponse(
         status="healthy",
         version=settings.PROJECT_VERSION,
-        active_scanners=["url", "email", "news", "internship"],
+        active_scanners=["url", "email", "news", "internship", "ai_investigator", "batch_triage", "copilot"],
         timestamp=datetime.now(timezone.utc).isoformat()
     )

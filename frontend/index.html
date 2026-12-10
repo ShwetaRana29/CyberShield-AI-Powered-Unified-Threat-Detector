@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberShield • Multi-Vector Threat Intelligence Platform</title>
+  <title>CyberShield AI • Autonomous Threat Intelligence Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -16,41 +16,162 @@
       <div class="brand">
         <div class="brand-icon">🛡️</div>
         <div>
-          <h1>CyberShield</h1>
-          <p>Multi-Vector Threat Intelligence &amp; Scam Detection Engine</p>
+          <h1>CyberShield AI</h1>
+          <p>Autonomous Multi-Vector Threat Intelligence &amp; Scam Automation Platform</p>
         </div>
       </div>
-      <div class="status-badge" id="apiStatusBadge">
-        <div class="status-dot offline" id="statusDot"></div>
-        <span id="statusText">Checking Backend...</span>
+      <div class="header-actions">
+        <button class="ai-pill" id="aiSettingsBtn" onclick="openAiModal()">
+          <span>🤖</span>
+          <span id="aiModeText">Local Autonomous AI</span>
+          <span>⚙️</span>
+        </button>
+        <div class="status-badge" id="apiStatusBadge">
+          <div class="status-dot offline" id="statusDot"></div>
+          <span id="statusText">Checking Backend...</span>
+        </div>
       </div>
     </header>
 
     <!-- Navigation Tabs -->
     <nav class="tabs-nav">
-      <button class="tab-btn active" data-tab="url-tab">
+      <button class="tab-btn active" data-tab="ai-tab">
+        <span>🤖</span> AI Auto-Investigator
+      </button>
+      <button class="tab-btn" data-tab="batch-tab">
+        <span>📦</span> Batch AI Triage
+      </button>
+      <button class="tab-btn" data-tab="copilot-tab">
+        <span>💬</span> AI Security Copilot
+      </button>
+      <button class="tab-btn" data-tab="url-tab">
         <span>🌐</span> URL Scanner
       </button>
       <button class="tab-btn" data-tab="email-tab">
         <span>📧</span> Email Phishing
       </button>
       <button class="tab-btn" data-tab="news-tab">
-        <span>📰</span> Fake News &amp; Clickbait
+        <span>📰</span> Fake News
       </button>
       <button class="tab-btn" data-tab="internship-tab">
-        <span>💼</span> Internship &amp; Job Verifier
+        <span>💼</span> Internship Verifier
       </button>
       <button class="tab-btn" data-tab="history-tab">
-        <span>📜</span> Scan History
+        <span>📜</span> History &amp; Analytics
       </button>
     </nav>
 
     <!-- Main Grid Layout -->
     <div class="main-layout">
-      <!-- Left Column: Forms -->
+      <!-- Left Column: Interactive Workflows -->
       <main>
+        <!-- AI Auto-Investigator Tab -->
+        <section class="card tab-content" id="ai-tab">
+          <div class="card-header">
+            <h2 class="card-title"><span>🤖</span> Autonomous AI Threat Investigator</h2>
+            <p class="card-subtitle">Paste any suspicious link, email, WhatsApp/Telegram job offer, or viral message. The AI agent automatically extracts IOCs, chains scanners, cross-checks MCA records, and builds an incident playbook.</p>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="aiVectorHint">Detection Mode</label>
+              <select id="aiVectorHint">
+                <option value="auto" selected>Auto-Detect &amp; Chain Scanners (Recommended)</option>
+                <option value="url">Prioritize URL Analysis</option>
+                <option value="email">Prioritize Email Phishing</option>
+                <option value="internship">Prioritize Internship &amp; MCA Check</option>
+                <option value="news">Prioritize Disinformation Check</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="aiCompanyHint">Company / Sender Hint (Optional)</label>
+              <input type="text" id="aiCompanyHint" placeholder="e.g. Infosys Limited or hr@company.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="aiRawInput">Universal Threat Payload</label>
+            <textarea id="aiRawInput" style="min-height:150px;" placeholder="Paste any suspicious URL, email text, Telegram recruitment message, or news excerpt..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="runAiInvestigation()">Run Autonomous Investigation</button>
+            <button class="btn-demo" onclick="loadAiDemo('job_scam')">Job Scam + Fee Demo</button>
+            <button class="btn-demo" onclick="loadAiDemo('phish_chain')">Phishing + URL Chain</button>
+            <button class="btn-safe-demo" onclick="loadAiDemo('safe_offer')">Genuine MCA Demo</button>
+          </div>
+
+          <div class="agent-trace" id="agentTraceSection" style="display:none;">
+            <div class="section-label" style="margin-top:0;">Autonomous Agent Execution Trace</div>
+            <div id="agentTraceList"></div>
+          </div>
+        </section>
+
+        <!-- Batch AI Triage Tab -->
+        <section class="card tab-content" id="batch-tab" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title"><span>📦</span> Batch AI Triage &amp; Priority Queue</h2>
+            <p class="card-subtitle">Scan up to 50 URLs or suspicious messages at once, prioritize Critical/High threats automatically, and export structured incident reports.</p>
+          </div>
+
+          <div class="file-drop">
+            <div>
+              <strong>Upload CSV or TXT</strong> (one URL/message per row or <code>content,type</code> header)
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="file" id="batchFileInput" accept=".csv,.txt" style="max-width:220px; font-size:0.8rem;" />
+              <button class="btn-secondary btn-xs" onclick="runBatchFileUpload()">Scan File</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="batchTextInput">Or Paste Multiple Items (One per line)</label>
+            <textarea id="batchTextInput" style="min-height:140px;" placeholder="https://github.com/torvalds/linux&#10;http://paypal-verify-login.xyz/auth&#10;Urgent hiring! Pay ₹1500 registration fee on Telegram @hr_fast"></textarea>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn-primary" onclick="runBatchTextTriage()">Run Batch AI Triage</button>
+            <button class="btn-demo" onclick="loadBatchDemo()">Load Sample SOC Queue</button>
+            <button class="btn-secondary btn-xs" id="exportBatchMdBtn" style="display:none;" onclick="exportReport('markdown', true)">Export Batch (.md)</button>
+            <button class="btn-secondary btn-xs" id="exportBatchJsonBtn" style="display:none;" onclick="exportReport('json', true)">Export Batch (.json)</button>
+          </div>
+
+          <div id="batchResultsWrap" style="display:none;">
+            <div class="kpi-grid" id="batchKpiGrid"></div>
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Vector</th>
+                  <th>Score</th>
+                  <th>Preview</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="batchTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- AI Security Copilot Tab -->
+        <section class="card tab-content" id="copilot-tab" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title"><span>💬</span> AI Security Copilot</h2>
+            <p class="card-subtitle">Ask questions about the active scan, request a safe response template, get cybercrime reporting steps, or paste any link/message directly to scan.</p>
+          </div>
+          <div class="chat-chips">
+            <button class="chip-btn" onclick="sendCopilotPreset('Explain the active scan findings and key risks.')">Explain active scan</button>
+            <button class="chip-btn" onclick="sendCopilotPreset('Draft a safe verification or decline reply email.')">Draft safe reply</button>
+            <button class="chip-btn" onclick="sendCopilotPreset('How do I report this scam and protect my accounts?')">Reporting playbook</button>
+          </div>
+          <div class="chat-window" id="copilotMessages">
+            <div class="chat-msg assistant">Hello! I am CyberShield AI Security Copilot. Run any scan or paste a suspicious URL, email, or internship offer here and I will investigate and guide your next steps.</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="copilotInput" placeholder="Ask a security question or paste a suspicious URL/message..." onkeydown="if(event.key==='Enter') sendCopilotMessage()" />
+            <button class="btn-primary" onclick="sendCopilotMessage()">Send</button>
+          </div>
+        </section>
+
         <!-- URL Scanner Tab -->
-        <section class="card tab-content" id="url-tab">
+        <section class="card tab-content" id="url-tab" style="display: none;">
           <div class="card-header">
             <h2 class="card-title"><span>🌐</span> Malicious &amp; Phishing URL Scanner</h2>
             <p class="card-subtitle">Detects brand spoofing, unencrypted channels, IP hosts, punycode homographs, and high-risk TLDs.</p>
@@ -171,15 +292,16 @@
           </div>
         </section>
 
-        <!-- Scan History Tab -->
+        <!-- Scan History & Analytics Tab -->
         <section class="card tab-content" id="history-tab" style="display: none;">
-          <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
-              <h2 class="card-title"><span>📜</span> Session Threat Scan History</h2>
-              <p class="card-subtitle">Review audits conducted during this session.</p>
+              <h2 class="card-title"><span>📜</span> Threat Audit History &amp; Analytics</h2>
+              <p class="card-subtitle">Synced with backend threat log and local browser storage.</p>
             </div>
-            <button class="btn-secondary" style="padding:6px 14px; font-size:0.8rem;" onclick="clearHistory()">Clear History</button>
+            <button class="btn-secondary btn-xs" onclick="clearHistory()">Clear History</button>
           </div>
+          <div class="kpi-grid" id="analyticsKpiGrid"></div>
           <table class="history-table">
             <thead>
               <tr>
@@ -220,23 +342,70 @@
             </div>
           </div>
 
+          <div class="ai-summary-box" id="aiSummaryBox" style="display:none;"></div>
+
+          <div id="tacticsSection" style="display:none;">
+            <div class="section-label">Detected Threat Tactics</div>
+            <div class="tactics-wrap" id="tacticsWrap"></div>
+          </div>
+
           <div class="section-label">Identified Threat Signals</div>
           <ul class="reasons-list" id="reasonsList">
-            <li>Run any security scanner on the left or load a demo preset to see real-time explainable intelligence.</li>
+            <li>Use the AI Auto-Investigator or any specialized scanner on the left to inspect threats in real time.</li>
           </ul>
 
-          <div class="section-label">Extracted Technical Artifacts</div>
+          <div class="section-label">Extracted Technical Artifacts &amp; IOCs</div>
           <div class="evidence-grid" id="evidenceGrid">
-            <div class="evidence-tag">engine: ready</div>
+            <div class="evidence-tag">engine: cybershield-v2</div>
+            <div class="evidence-tag">ai_agent: ready</div>
             <div class="evidence-tag">mca: active</div>
           </div>
 
           <div class="recommendations-box" id="recommendationsBox" style="display: none;">
-            <div class="section-label" style="margin-top:0; color:#38bdf8;">Recommended Actions</div>
+            <div class="section-label" style="margin-top:0; color:#38bdf8;">Defense Playbook &amp; Actions</div>
             <ul id="recommendationsList"></ul>
+          </div>
+
+          <div class="panel-actions" id="panelActions" style="display:none;">
+            <button class="btn-secondary btn-xs" onclick="askCopilotAboutActive()">💬 Ask Copilot</button>
+            <button class="btn-secondary btn-xs" onclick="exportReport('markdown', false)">📄 Export .md</button>
+            <button class="btn-secondary btn-xs" onclick="exportReport('json', false)">🧾 Export .json</button>
           </div>
         </div>
       </aside>
+    </div>
+  </div>
+
+  <!-- Optional Hybrid AI Settings Modal -->
+  <div class="modal-backdrop" id="aiSettingsModal" onclick="if(event.target===this) closeAiModal()">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title"><span>⚙️</span> Hybrid AI Engine Configuration</h3>
+        <p class="card-subtitle">CyberShield works 100% locally with zero API keys. Optionally connect Gemini, OpenAI, or Groq for enhanced LLM reasoning (stored in browser session only).</p>
+      </div>
+      <div class="form-group">
+        <label for="aiProviderSelect">AI Provider</label>
+        <select id="aiProviderSelect">
+          <option value="auto">Auto (Server Env or Ephemeral Key)</option>
+          <option value="local">Local Autonomous AI Only (Zero External Calls)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI (or Compatible)</option>
+          <option value="groq">Groq</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="aiApiKeyInput">Optional Ephemeral API Key</label>
+        <input type="password" id="aiApiKeyInput" placeholder="Leave blank to use Local AI or Server Env Key" />
+      </div>
+      <div class="form-group">
+        <label for="aiModelInput">Optional Model Name</label>
+        <input type="text" id="aiModelInput" placeholder="e.g. gemini-2.5-flash, gpt-4o-mini, llama-3.3-70b-versatile" />
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="saveAiSettings()">Save Session Settings</button>
+        <button class="btn-secondary" onclick="clearAiSettings()">Reset to Local Default</button>
+        <button class="btn-secondary" onclick="closeAiModal()">Close</button>
+      </div>
     </div>
   </div>
 

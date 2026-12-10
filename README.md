@@ -1,26 +1,25 @@
 <div align="center">
 
-# 🛡️ CyberShield
+# 🛡️ CyberShield AI v2.0
 
-### Autonomous Multi-Vector Threat Intelligence & Scam Detection Platform
+### Autonomous AI-Powered Multi-Vector Threat Intelligence & Scam Automation Platform
 
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![Pydantic v2](https://img.shields.io/badge/Pydantic-v2.0+-e92063.svg?logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
-[![Tests](https://img.shields.io/badge/Tests-21%20Passing-brightgreen.svg?logo=pytest&logoColor=white)]()
+[![Tests](https://img.shields.io/badge/Tests-30%20Passing-brightgreen.svg?logo=pytest&logoColor=white)]()
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?logo=docker&logoColor=white)](Dockerfile)
 
 <p align="center">
-  <b>Real-time cyber defense engine analyzing Malicious URLs, Phishing Emails, Disinformation, and Advance-Fee Job Scams with verified Ministry of Corporate Affairs (MCA) corporate records.</b>
+  <b>Autonomous AI threat investigator, batch triage pipeline, and security copilot analyzing Malicious URLs, Phishing Emails, Disinformation, and Advance-Fee Job Scams with verified MCA corporate records.</b>
 </p>
 
 [Quickstart](#-quickstart-guide) •
-[Features](#-core-detection-modules) •
+[AI Automation](#-ai-automation-suite-v20) •
+[Core Scanners](#-core-detection-modules) •
 [API Reference](#-api-documentation) •
-[Testing](#-running-automated-tests) •
-[Deploy with Docker](#-docker-deployment) •
-[Push to GitHub](#-publishing-to-github)
+[Cloud Deployment](#-cloud--docker-deployment)
 
 ---
 
@@ -57,6 +56,23 @@
                | Score (0-100) | Verdict | Guidance|
                +-----------------------------------+
 ```
+
+---
+
+## 🤖 AI Automation Suite (v2.0)
+
+CyberShield v2.0 works **100% out-of-the-box with zero external API keys** using its local autonomous agent & heuristic/NLP engine, and optionally upgrades to **Hybrid LLM reasoning** whenever a `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `GROQ_API_KEY` is provided (via `.env` or the UI Settings modal).
+
+1. **Autonomous AI Investigation Agent (`POST /api/v1/ai/investigate`)**
+   - Automatically extracts IOCs (URLs, emails, domains, Telegram/WhatsApp handles, payment mentions, CIN numbers, and impersonated brands).
+   - Plans and chains relevant scanners (`url`, `email`, `news`, `internship` + MCA verification) and correlates multi-vector signals into a `P1-CRITICAL` to `P4-LOW` priority verdict.
+   - Outputs an executive AI threat brief, threat tactics, step-by-step execution trace, and actionable defense playbook.
+2. **Batch AI Triage Pipeline (`POST /api/v1/ai/batch` & `POST /api/v1/ai/batch/csv`)**
+   - Scans up to 50 URLs, messages, or uploaded CSV/TXT rows in one run, ranks threats by severity, and exports **Markdown** or **JSON** Incident Intelligence Reports (`POST /api/v1/ai/report`).
+3. **Interactive AI Security Copilot (`POST /api/v1/ai/copilot`)**
+   - Context-aware chat analyst inside the dashboard that explains threat signals, drafts safe decline/verification replies, provides cybercrime reporting playbooks (`1930` / `cybercrime.gov.in` / `CERT-In`), and automatically scans pasted URLs/messages.
+4. **Persistent Audit History & Analytics (`GET /api/v1/history`, `GET /api/v1/analytics`)**
+   - Tracks scan telemetry and vector distribution in SQLite with automatic fallback.
 
 ---
 
@@ -260,9 +276,26 @@ curl -X POST "http://127.0.0.1:8000/api/v1/scan/internship" \
 
 ---
 
-## 🐳 Docker Deployment
+## ☁️ Cloud & Docker Deployment
 
-Run the complete CyberShield stack with one command using Docker:
+CyberShield v2.0 includes ready-to-use deployment blueprints for **Render**, **Railway**, and **Docker**:
+
+### 1. Deploy to Render (One-Click Blueprint)
+1. Push this repository to GitHub.
+2. Open [Render Dashboard](https://dashboard.render.com/) -> **New +** -> **Blueprint** (or **Web Service**).
+3. Select this repository — `render.yaml` automatically configures:
+   - Build: `pip install --no-cache-dir -r requirements.txt`
+   - Start: `uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT`
+   - Health check: `/api/v1/health`
+4. *(Optional)* Add `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `GROQ_API_KEY` in Render Environment Variables to enable Hybrid LLM mode.
+5. Open `https://<your-service>.onrender.com/app/` for the UI or `/docs` for Swagger API docs.
+
+### 2. Deploy to Railway
+1. Connect this GitHub repository in [Railway](https://railway.app/).
+2. `railway.json` and `Dockerfile` automatically configure the container build, `$PORT` binding, and `/api/v1/health` healthcheck.
+3. Generate a public domain in Railway Settings and open `/app/`.
+
+### 3. Deploy with Docker Compose
 
 ```bash
 # Build and run with Docker Compose
@@ -280,85 +313,53 @@ Access the UI at `http://localhost:8000/app/` and API at `http://localhost:8000/
 
 ```text
 cybershield/
+├── .github/workflows/ci.yml            # GitHub Actions CI test pipeline
 ├── backend/
 │   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py                     # FastAPI application & route mounting
-│   │   ├── core/
-│   │   │   ├── __init__.py
-│   │   │   └── config.py               # Application configuration & CORS settings
+│   │   ├── main.py                     # FastAPI application & static UI mounting
+│   │   ├── core/config.py              # App, Hybrid AI, and persistence settings
 │   │   ├── api/
-│   │   │   ├── __init__.py
-│   │   │   ├── routes/                 # Backwards-compatible legacy route endpoints
+│   │   │   ├── routes/                 # Legacy backwards-compatible routes
 │   │   │   └── v1/
-│   │   │       ├── __init__.py
 │   │   │       ├── api.py              # Consolidated v1 router
 │   │   │       └── endpoints/
-│   │   │           ├── __init__.py
+│   │   │           ├── ai.py           # /api/v1/ai/{investigate,batch,copilot,report,status}
+│   │   │           ├── history.py      # /api/v1/history & /api/v1/analytics
 │   │   │           ├── url.py          # /api/v1/scan/url
 │   │   │           ├── email.py        # /api/v1/scan/email
 │   │   │           ├── news.py         # /api/v1/scan/news
 │   │   │           ├── internship.py   # /api/v1/scan/internship
 │   │   │           └── health.py       # /api/v1/health
 │   │   ├── schemas/
-│   │   │   ├── __init__.py
-│   │   │   ├── common.py               # Pydantic models & unified response
+│   │   │   ├── ai.py                   # AI Investigator, Batch, Copilot & Report models
+│   │   │   ├── common.py               # Unified scanner request/response schemas
 │   │   │   └── internship.py
 │   │   └── services/
-│   │       ├── __init__.py
-│   │       ├── scoring.py              # Orchestrator & legacy facade
-│   │       ├── url_analyzer.py         # Advanced URL heuristic engine
+│   │       ├── ai_provider.py          # Hybrid AI client (Gemini / OpenAI / Groq / Local)
+│   │       ├── ai_agent.py             # Autonomous IOC extraction & scanner orchestration
+│   │       ├── batch_service.py        # Bulk & CSV batch triage pipeline
+│   │       ├── copilot_service.py      # AI Security Copilot chat & auto-scan
+│   │       ├── report_service.py       # Markdown / JSON incident report exporter
+│   │       ├── history_service.py      # SQLite scan history & analytics
+│   │       ├── scoring.py              # Legacy facade
+│   │       ├── url_analyzer.py         # URL threat heuristic engine
 │   │       ├── email_analyzer.py       # Phishing & social engineering analyzer
-│   │       ├── news_analyzer.py        # Sensationalism & misinformation detector
+│   │       ├── news_analyzer.py        # Disinformation & clickbait detector
 │   │       ├── internship_analyzer.py  # Advance-fee job scam engine
 │   │       └── mca_service.py          # Ministry of Corporate Affairs verifier
-│   └── tests/
-│       ├── __init__.py
-│       ├── test_url_analyzer.py
-│       ├── test_email_analyzer.py
-│       ├── test_news_analyzer.py
-│       ├── test_internship_analyzer.py
-│       └── test_api_endpoints.py
+│   └── tests/                          # Unit & integration test suite (30 tests)
 ├── frontend/
-│   ├── index.html                      # Modern cybersecurity dark UI
-│   ├── css/
-│   │   └── styles.css                  # Responsive design tokens & glassmorphism
-│   └── js/
-│       └── app.js                      # API client, radial gauge, history
-├── .env.example                        # Environment variable configuration template
-├── .gitignore                          # Comprehensive exclusions (venv, caches, etc.)
-├── Dockerfile                          # Production container specification
-├── docker-compose.yml                  # 1-command container orchestration
-├── LICENSE                             # MIT Open Source License
-├── requirements.txt                    # Locked production dependencies
-├── requirements-dev.txt                # Development dependencies
-├── run_server.py                       # 1-Click server launcher
-├── run_tests.py                        # 1-Click automated test runner
-└── README.md                           # Documentation
-```
-
----
-
-## 🐙 Publishing to GitHub
-
-To push this clean repository to your GitHub account:
-
-### Step 1: Initialize Git
-*(If git is not installed, download it from [git-scm.com](https://git-scm.com/download/win))*
-
-```bash
-git init
-git add .
-git commit -m "feat: initial commit of CyberShield threat detection platform"
-```
-
-### Step 2: Link to GitHub Repository
-Create a new public repository on GitHub named `cybershield`, then run:
-
-```bash
-git branch -M main
-git remote add origin https://github.com/<YOUR-USERNAME>/cybershield.git
-git push -u origin main
+│   ├── index.html                      # CyberShield AI SOC Dashboard
+│   ├── css/styles.css                  # Responsive dark-mode styles
+│   └── js/app.js                       # AI Investigator, Batch Triage, Copilot, Scanners
+├── Dockerfile                          # Production container with dynamic $PORT healthcheck
+├── docker-compose.yml                  # Local orchestration + persistent volume
+├── render.yaml                         # Render one-click Blueprint
+├── railway.json                        # Railway deployment config
+├── Procfile                            # PaaS process declaration
+├── run_server.py                       # Server launcher
+├── run_tests.py                        # Automated test runner
+└── README.md
 ```
 
 ---

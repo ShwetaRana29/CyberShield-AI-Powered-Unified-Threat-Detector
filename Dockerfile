@@ -4,7 +4,9 @@ FROM python:3.11-slim
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8000
+    HOST=0.0.0.0 \
+    PORT=8000 \
+    APP_VERSION=2.0.0
 
 # Set work directory
 WORKDIR /app
@@ -18,17 +20,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend code and frontend assets
+# Copy backend code, frontend assets, and server launcher
 COPY backend/ ./backend/
 COPY frontend/ ./frontend/
 COPY run_server.py .
 
-# Expose server port
+# Ensure writable data directory for SQLite scan history
+RUN mkdir -p /app/backend/data
+
+# Expose default port
 EXPOSE 8000
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8000/api/v1/health || exit 1
+# Dynamic health check respecting injected $PORT
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD sh -c 'curl -f http://localhost:${PORT:-8000}/api/v1/health || exit 1'
 
-# Start the application
+# Start the application (reads PORT from environment)
 CMD ["python", "run_server.py"]

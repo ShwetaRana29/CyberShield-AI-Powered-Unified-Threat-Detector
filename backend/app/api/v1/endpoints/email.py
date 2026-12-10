@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from app.schemas.common import EmailScanRequest, AnalysisResponse
 from app.services.email_analyzer import analyze_email_details
+from app.services.history_service import record_scan
 
 router = APIRouter()
 
@@ -20,4 +21,6 @@ def scan_email(payload: EmailScanRequest) -> AnalysisResponse:
         sender=payload.sender,
         subject=payload.subject
     )
-    return AnalysisResponse(**result)
+    response = AnalysisResponse(**result)
+    record_scan("email", response.model_dump(), preview=(payload.subject or payload.email_text)[:110])
+    return response

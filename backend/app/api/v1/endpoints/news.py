@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from app.schemas.common import NewsScanRequest, AnalysisResponse
 from app.services.news_analyzer import analyze_news_details
+from app.services.history_service import record_scan
 
 router = APIRouter()
 
@@ -18,4 +19,6 @@ def scan_news(payload: NewsScanRequest) -> AnalysisResponse:
         text=payload.text,
         source_url=payload.source_url
     )
-    return AnalysisResponse(**result)
+    response = AnalysisResponse(**result)
+    record_scan("news", response.model_dump(), preview=payload.text[:110])
+    return response

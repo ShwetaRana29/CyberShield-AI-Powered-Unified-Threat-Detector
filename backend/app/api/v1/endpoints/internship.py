@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from app.schemas.common import InternshipScanRequest, AnalysisResponse
 from app.services.internship_analyzer import analyze_internship_details
+from app.services.history_service import record_scan
 
 router = APIRouter()
 
@@ -15,4 +16,6 @@ def scan_internship(payload: InternshipScanRequest) -> AnalysisResponse:
     - Off-platform recruitment redirection (Telegram / WhatsApp)
     """
     result = analyze_internship_details(payload)
-    return AnalysisResponse(**result)
+    response = AnalysisResponse(**result)
+    record_scan("internship", response.model_dump(), preview=f"{payload.company_name} - {payload.title}"[:110])
+    return response

@@ -1,4 +1,4 @@
-﻿# Byte-compiled / optimized / DLL files
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -45,3 +45,9 @@ logs/
 # Node / Frontend Caches
 node_modules/
 .cache/
+
+# Local runtime databases
+*.db
+*.sqlite
+backend/data/
+
